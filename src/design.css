@@ -1,0 +1,773 @@
+:root {
+  --coffee: #80604e;
+  --sand: #e4d3c3;
+  --rose: #c49b92;
+}
+body {
+  overflow-x: clip;
+}
+header,
+.home header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 15;
+  transition:
+    background 0.4s,
+    height 0.4s,
+    color 0.4s;
+}
+header:not(.open).solid,
+header:not(.open):not(.home header) {
+  background: var(--paper);
+  color: var(--coffee);
+  height: 76px;
+  border-color: #80604e33;
+}
+header:not(.open) {
+  background: var(--paper);
+  color: var(--coffee);
+}
+.home header:not(.solid, .open) {
+  background: transparent;
+  color: var(--paper);
+}
+:not(.home) > main {
+  padding-top: 85px;
+}
+.photo {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.85s;
+}
+.p4 {
+  background-position: 65% 44%;
+}
+.hero,
+.pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.hero {
+  min-height: 0;
+}
+.start {
+  height: 170svh;
+}
+.back,
+.blinds,
+.back:after,
+.invite .photo,
+.invite:after,
+.contact:before {
+  position: absolute;
+  inset: 0;
+}
+.back {
+  z-index: -2;
+}
+.blinds {
+  display: flex;
+  z-index: -1;
+}
+.blinds b {
+  background: var(--coffee);
+  flex: 1;
+  margin-right: -0.6px;
+  transform-origin: left;
+}
+.back:after,
+.invite:after,
+.contact:before {
+  content: "";
+  background:
+    linear-gradient(90deg, #24170c70, transparent 68%),
+    linear-gradient(#12090066, transparent 32%, transparent 65%, #190c0470);
+}
+.hero:after {
+  display: none;
+}
+.copy .pill {
+  color: var(--ink);
+}
+.down {
+  display: flex;
+  bottom: 5vh;
+}
+.story,
+.stage {
+  position: relative;
+}
+.story {
+  background: var(--paper);
+  margin-top: -30svh;
+  height: 194svh;
+  overflow: clip;
+}
+.story:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/6.webp) center / cover;
+  opacity: 0.065;
+}
+.pin,
+.center,
+.invite,
+.contact,
+.socialFoot,
+.branch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pin,
+.center {
+  flex-direction: column;
+  text-align: center;
+  padding: 92px var(--pad) 30px;
+}
+.pin {
+  color: var(--coffee);
+}
+.pin p {
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+.pin h2,
+.invite h2,
+.contact h2 {
+  margin: 22px 0;
+}
+.arch {
+  overflow: hidden;
+  border-radius: 100vw 100vw 0 0;
+}
+.window {
+  width: min(48svh, 78vw);
+  height: 41svh;
+  margin-top: 24px;
+  clip-path: inset(0% 0% 0% 0% round 50vw 50vw 0 0);
+}
+.window .photo,
+.invite .photo {
+  transition: none;
+}
+.story a,
+.all {
+  display: inline-flex;
+  gap: 14px;
+  border-bottom: 1px solid;
+  padding-bottom: 6px;
+}
+.menu {
+  height: 290svh;
+  background: #e4d3c350;
+}
+.menu .pin {
+  flex-direction: row;
+  gap: 6vw;
+  text-align: left;
+}
+.menu .pin > div:first-child {
+  flex: 1;
+}
+.menu small {
+  margin-bottom: 32px;
+}
+.menu a:not(.all) {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  padding: 2.8vh 0;
+  font: 400 4vw/1 var(--serif);
+  letter-spacing: -0.05em;
+  border-bottom: 1px solid #80604e50;
+  transition: 0.45s;
+}
+.menu sup {
+  font: 12px "Manrope Variable";
+}
+.menu a svg {
+  margin-left: auto;
+}
+.menu a.chosen {
+  color: var(--ink);
+  padding-left: 1vw;
+}
+.menu a.chosen svg {
+  rotate: 45deg;
+}
+.menu .all {
+  margin-top: 30px;
+}
+.preview {
+  position: relative;
+  width: 32vw;
+  height: min(70svh, 43vw);
+  overflow: hidden;
+  border-radius: 20vw 20vw 0 0;
+}
+.preview button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.45s;
+}
+.preview button:not(.current) {
+  clip-path: inset(100% 0 0 0);
+  transition-delay: 0.18s;
+}
+.preview .current {
+  z-index: 2;
+}
+.preview button:not(.current) .photo {
+  transform: scale(1.15);
+}
+.float {
+  height: 430svh;
+}
+.center {
+  position: relative;
+  padding: 0;
+}
+.center i {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  font: italic 42vw/0.6 var(--serif);
+  opacity: 0.1;
+  filter: blur(4px);
+  z-index: -1;
+}
+.float h2 {
+  font-size: clamp(62px, 8vw, 150px);
+}
+.card {
+  position: absolute;
+  top: 0;
+  width: min(24vw, 36svh);
+  height: min(32vw, 46svh);
+  box-shadow: 0 10px 35px #30221822;
+}
+.quotes .card {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  width: clamp(260px, 23vw, 370px);
+  height: auto;
+  min-height: 335px;
+  padding: 66px 28px 32px;
+  color: var(--ink);
+}
+.quotes .card:nth-child(odd) {
+  background: var(--rose);
+}
+blockquote {
+  margin: 0;
+  font: 500 clamp(21px, 1.8vw, 30px)/1.12 var(--serif);
+}
+blockquote strong {
+  display: block;
+  margin-top: 20px;
+  font: 600 14px "Manrope Variable";
+}
+.invite,
+.contact {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: var(--paper);
+  min-height: 90svh;
+}
+.invite .photo {
+  height: 130%;
+  top: -15%;
+  z-index: -2;
+}
+.invite:after,
+.contact:before {
+  background: #23160a70;
+  z-index: -1;
+}
+.invite {
+  text-align: center;
+}
+.invite small {
+  justify-content: center;
+}
+.invite .pill,
+.contact .pill {
+  color: var(--ink);
+  background: var(--paper);
+}
+.invite .pill:hover,
+.contact .pill:hover {
+  background: var(--sand);
+}
+.social {
+  height: 245svh;
+}
+.social .pin {
+  align-items: flex-start;
+}
+.rail {
+  width: 100%;
+  overflow: clip;
+  touch-action: pan-y;
+}
+.strip {
+  display: flex;
+  gap: 1.5vw;
+  width: max-content;
+}
+.strip a {
+  width: min(23vw, 42svh);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.strip a span:last-child {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 7%;
+  background: #24140e70;
+  color: white;
+  opacity: 0;
+  transition: 0.4s;
+}
+.strip a:is(:hover, :focus) span:last-child {
+  opacity: 1;
+}
+.strip a:hover .photo {
+  transform: scale(1.08);
+}
+.socialFoot {
+  margin-top: 34px;
+  gap: 30px;
+  font: italic 40px var(--serif);
+}
+.socialFoot .pill {
+  font: 14px "Manrope Variable";
+}
+.contact {
+  background: url(/5.webp) center 48% / cover;
+  gap: 8vw;
+  padding: 120px var(--pad) 180px;
+  min-height: 110svh;
+}
+.contact:before {
+  background: #2418139c;
+}
+.contact form {
+  width: min(42vw, 570px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.contact label,
+.contact form > div {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 13px 20px;
+  border-radius: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.contact label:nth-child(n + 5),
+.contact form > div {
+  grid-column: 1/-1;
+}
+.contact textarea {
+  display: block;
+  resize: vertical;
+  background: none;
+  border: none;
+  width: 100%;
+}
+.contact form p {
+  white-space: pre-wrap;
+}
+.contact button {
+  grid-column: 1/-1;
+  justify-self: start;
+}
+.contact + * {
+  position: relative;
+}
+.home footer,
+div:has(> main > .contact:last-child) > footer {
+  margin-top: -80px;
+}
+footer {
+  background: var(--coffee);
+  border-radius: 7vw 7vw 0 0;
+  min-height: 250px;
+  height: auto;
+  gap: 24px;
+  padding-block: 60px;
+}
+footer aside {
+  display: grid;
+  gap: 12px;
+}
+.wrap .grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+h1,
+h2 {
+  color: var(--coffee);
+}
+.hero h1,
+.invite h2,
+.contact h2 {
+  color: inherit;
+}
+.branch {
+  gap: 6vw;
+  background: #e4d3c34d;
+  padding: 7vw;
+}
+.branch > .frame {
+  width: 37vw;
+  aspect-ratio: 1;
+}
+.branch > div {
+  max-width: 540px;
+}
+.branch h2 {
+  font-size: clamp(46px, 5vw, 85px);
+  margin-bottom: 25px;
+}
+.branch .pill {
+  margin-top: 24px;
+}
+details {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rose);
+}
+summary {
+  cursor: pointer;
+  font-size: 18px;
+}
+details p {
+  max-width: 68ch;
+}
+.faq {
+  min-height: 0;
+}
+@media (max-width: 850px) {
+  .menu .pin,
+  .contact,
+  .branch {
+    flex-direction: column;
+  }
+  .menu .pin {
+    gap: 3svh;
+  }
+  .menu .pin > div:first-child {
+    flex: 0;
+    width: 100%;
+  }
+  .menu a:not(.all) {
+    font-size: min(7vw, 4.6svh);
+    padding: 1.4svh 0;
+    gap: 10px;
+  }
+  .menu small,
+  .menu .all {
+    margin: 1svh 0;
+  }
+  .preview {
+    width: min(70vw, 36svh);
+    height: 35svh;
+    order: -1;
+    border-radius: 50vw 50vw 0 0;
+  }
+  .card {
+    width: 47vw;
+    height: 68vw;
+  }
+  .strip a {
+    width: 61vw;
+  }
+  .contact form,
+  .branch > .frame {
+    width: 100%;
+  }
+  .wrap .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 700px) {
+  .pin {
+    padding-top: 78px;
+    padding-bottom: 18px;
+  }
+  .back .p4 {
+    background-position: 71% 50%;
+  }
+  .back:after {
+    background: linear-gradient(
+      #190c0977,
+      transparent 29%,
+      #18090255 47%,
+      #170b04d9
+    );
+  }
+  .down {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .window {
+    height: 34svh;
+    width: 59vw;
+  }
+  .pin h2,
+  .contact h2 {
+    font-size: clamp(41px, 11vw, 65px);
+  }
+  .float h2 {
+    font-size: 14vw;
+  }
+  .pin p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .socialFoot {
+    gap: 15px;
+    font-size: 30px;
+  }
+  .socialFoot .pill {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .contact form {
+    gap: 9px;
+  }
+  .contact label {
+    padding: 12px;
+  }
+  .contact {
+    align-items: stretch;
+  }
+  .wrap .grid {
+    grid-template-columns: 1fr;
+  }
+  .branch {
+    padding: 55px var(--pad);
+  }
+  footer {
+    text-align: center;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero h1,
+  .pin h2 {
+    font-size: 10svh;
+    margin: 10px;
+  }
+  .pin {
+    padding: 64px 6vw 10px;
+  }
+  header,
+  .home header,
+  header.solid {
+    height: 58px !important;
+  }
+  .menu .pin {
+    flex-direction: row;
+  }
+  .menu .pin > div:first-child {
+    flex: 1;
+  }
+  .preview {
+    height: 64svh;
+    width: 30vw;
+  }
+  .window {
+    height: 21svh;
+    width: 20vw;
+    margin-top: 8px;
+  }
+  .pin p {
+    font-size: 12px;
+    line-height: 1.3;
+    margin: 4px;
+  }
+  .strip a {
+    width: 32svh;
+  }
+  .socialFoot {
+    margin-top: 10px;
+  }
+  .down {
+    left: 80%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start,
+  .stage,
+  .story {
+    height: auto;
+    margin: 0;
+  }
+  .pin,
+  .hero {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+  .blinds {
+    display: none;
+  }
+  .float .pin {
+    display: flex;
+    gap: 28px;
+    padding-block: 85px;
+  }
+  .float .card {
+    position: relative;
+    width: min(80vw, 390px);
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .quotes .card {
+    aspect-ratio: auto;
+  }
+  .rail {
+    overflow: auto;
+    touch-action: auto;
+  }
+}
+
+.blinds b {
+  transform: scaleX(0);
+}
+.menu a:not(.all) {
+  transition:
+    color 0.35s,
+    padding 0.35s;
+}
+.hero .down {
+  transform: translateX(-50%);
+}
+.contact textarea {
+  font: inherit;
+  font-size: 16px;
+}
+.contact label:focus-within {
+  clip-path: none !important;
+  opacity: 1 !important;
+}
+.menu .preview button {
+  pointer-events: none;
+}
+.preview .current {
+  pointer-events: auto;
+}
+.home footer {
+  overflow: hidden;
+}
+
+.legend {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  color: white;
+  background: linear-gradient(transparent, #0009);
+}
+.contact form > div {
+  max-height: 340px;
+  overflow: auto;
+}
+.contact form > div p {
+  margin: 0 0 10px;
+}
+.story .pin {
+  gap: 4px;
+}
+.preview button.current {
+  cursor: e-resize;
+}
+.strip a {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.menu a:not(.all) {
+  font-size: min(3.75vw, 7svh);
+}
+@media (max-width: 850px) {
+  .menu a:not(.all) {
+    font-size: min(7vw, 4.6svh);
+  }
+}
+
+.start {
+  position: relative;
+}
+.start:after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  height: 66svh;
+  width: 100%;
+  background: var(--coffee);
+}
+.story .pin > svg,
+.center > svg {
+  margin: 12px auto 0;
+  color: var(--coffee);
+  flex: none;
+}
+.center > svg {
+  margin-bottom: 20px;
+}
+.story .window {
+  margin-top: 10px;
+}
+.story small:before,
+.center small:before,
+.invite small:before {
+  display: none;
+}
+.story .pin h2 {
+  font-size: clamp(42px, 5vw, 78px);
+}
+.story .pin small {
+  flex: none;
+}
+@media (max-height: 690px) {
+  .story .pin > svg {
+    display: none;
+  }
+  .story .pin h2 {
+    margin: 9px 0;
+  }
+  .story .window {
+    max-height: 30svh;
+  }
+  .story .pin p {
+    margin: 2px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start:after {
+    display: none;
+  }
+}
